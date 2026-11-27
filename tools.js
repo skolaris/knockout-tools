@@ -1,17 +1,17 @@
 ﻿(function(root, factory) {
 	if (typeof define === 'function' && define.amd) {
 		//AMD. Register as an anonymous module.
-		define(factory);
+		define(['knockout'], factory);
 	}
 	else if (typeof module === 'object' && module.exports) {
 		//Node. Does not work with strict CommonJS, but only CommonJS-like environments that support module.exports like Node.
-		module.exports = factory();
+		module.exports = factory(require('knockout'));
 	}
 	else {
 		//Browser globals (root is window)
-		root.knockoutTools = factory();
+		root.knockoutTools = factory(root.ko);
 	}
-}(typeof self !== 'undefined' ? self : this, function() {
+}(typeof self !== 'undefined' ? self : this, function(ko) {
 	const hasCrypto = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function';
 	return {
 		//returns a random GUID
@@ -28,7 +28,7 @@
 		//and returns a computed observable indicating whether to enable the component (such as a textfield or a checkbox)
 		'isComponentEnabled': function(params) {
 			if (params.enable !== undefined && params.disable !== undefined)
-				throw 'Cannot specify both \'enable\' and \'disable\' parameters';
+				throw new Error('Cannot specify both \'enable\' and \'disable\' parameters');
 
 			if (params.disable !== undefined)
 				return ko.pureComputed(() => !ko.unwrap(params.disable));

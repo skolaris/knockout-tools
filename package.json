@@ -1,7 +1,7 @@
 {
 	"name": "@skolaris/knockout-tools",
 	"description": "Support tools for KnockoutJS-based UIs",
-	"version": "1.2.0",
+	"version": "1.2.1",
 	"license": "MIT",
 	"keywords": [
 		"knockout",
